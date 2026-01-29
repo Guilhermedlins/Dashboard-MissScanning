@@ -54,7 +54,7 @@ export default function App() {
           cursor: "pointer",
         }}
       >
-        Limpar dados Hello
+        Limpar dados
       </button>
 
       <Routes>
