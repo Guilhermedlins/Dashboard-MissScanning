@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, Link, Navigate } from "react-router-dom";
+import { Routes, Route, Link, Navigate, useLocation } from "react-router-dom";
 
 import DashboardEsteira from "./components/dashboardesteira";
-
 import DashboardExpedicao from "./components/DashboardExpedicao";
 import ImportEsteira from "./components/ImportEsteira";
 import ImportExpedicao from "./components/ImportExpedicao";
 
 export default function App() {
   const [registros, setRegistros] = useState([]);
+  const location = useLocation();
 
   /* 🔥 CARREGA HISTÓRICO AO INICIAR */
   useEffect(() => {
@@ -27,7 +27,6 @@ export default function App() {
   }, [registros]);
 
   function adicionarRegistros(lote) {
-    console.log("REGISTROS RECEBIDOS NO APP:", lote);
     setRegistros((prev) => [...prev, ...lote]);
   }
 
@@ -41,22 +40,34 @@ export default function App() {
 
   return (
     <>
-      <nav style={{ marginBottom: 20 }}>
-        <Link to="/esteira">Esteira</Link> |{" "}
-        <Link to="/expedicao">Expedição</Link>
-      </nav>
+      {/* 🔹 MENU SUPERIOR */}
+      <header className="topo">
+        <nav className="menu">
+          <Link
+            to="/esteira"
+            className={
+              location.pathname === "/esteira" ? "ativo" : ""
+            }
+          >
+            Esteira
+          </Link>
 
-      <button
-        onClick={limparRegistros}
-        style={{
-          marginBottom: 20,
-          padding: "6px 12px",
-          cursor: "pointer",
-        }}
-      >
-        Limpar dados
-      </button>
+          <Link
+            to="/expedicao"
+            className={
+              location.pathname === "/expedicao" ? "ativo" : ""
+            }
+          >
+            Expedição
+          </Link>
+        </nav>
 
+        <button className="btn-limpar" onClick={limparRegistros}>
+          Limpar dados
+        </button>
+      </header>
+
+      {/* 🔹 ROTAS */}
       <Routes>
         <Route path="/" element={<Navigate to="/esteira" />} />
 

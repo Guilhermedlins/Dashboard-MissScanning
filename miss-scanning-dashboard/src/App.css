@@ -1,3 +1,4 @@
+/* RESET BÁSICO */
 html, body {
   width: 100%;
   min-height: 100%;
@@ -11,30 +12,83 @@ body {
   color: #ecf0f1;
 }
 
+/* CONTAINER GLOBAL */
 .container {
   max-width: 1400px;
   margin: 0 auto;
 }
 
-/* HEADER */
-header {
-  text-align: center;
-  padding: 30px;
-  margin-bottom: 30px;
+/* =========================
+   HEADER / NAVEGAÇÃO
+========================= */
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  margin-bottom: 25px;
   background: rgba(0, 0, 0, 0.35);
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
+.menu {
+  display: flex;
+  gap: 12px;
+}
+
+.menu a {
+  color: #FF6600;
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 2px solid #FF6600;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background: #FF6600;
+  color: #000;
+}
+
+.menu a.ativo {
+  background: #FF6600;
+  color: #000;
+}
+
+/* BOTÃO LIMPAR */
+.btn-limpar {
+  color: #FF6600;
+  background: transparent;
+  border: 2px solid #FF6600;
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-limpar:hover {
+  background: #FF6600;
+  color: #000;
+}
+
+/* =========================
+   HEADERS E TEXTOS
+========================= */
 h1 {
   color: #ff6c00;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .subtitle {
   color: #b0bec5;
 }
 
-/* CARDS */
+/* =========================
+   CARDS / RESUMOS
+========================= */
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -49,7 +103,9 @@ h1 {
   border-left: 4px solid #ff6c00;
 }
 
-/* SECTIONS */
+/* =========================
+   SECTIONS
+========================= */
 .section {
   background: rgba(0, 0, 0, 0.4);
   padding: 25px;
@@ -65,7 +121,9 @@ h1 {
   padding-bottom: 10px;
 }
 
-/* TABLE */
+/* =========================
+   TABELAS
+========================= */
 table {
   width: 100%;
   border-collapse: collapse;
@@ -77,6 +135,7 @@ th {
   color: #ff6c00;
   padding: 12px;
   text-align: left;
+  font-weight: 700;
 }
 
 td {
@@ -84,7 +143,9 @@ td {
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* ALERTS */
+/* =========================
+   ALERTAS
+========================= */
 .alert {
   margin-top: 20px;
   padding: 15px;
@@ -97,7 +158,9 @@ td {
   background: rgba(231, 76, 60, 0.2);
 }
 
-/* STATS */
+/* =========================
+   STATS
+========================= */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -117,22 +180,22 @@ td {
   font-weight: bold;
 }
 
-/* --- NOVO CÓDIGO ADICIONADO ABAIXO --- */
-/* NAVEGAÇÃO / LINKS (Corrige o texto "Esteira | Expedição") */
-a {
-  color: #FF6600;        /* Muda a cor roxa para BRANCO */
-  font-size: 24px;       /* Aumenta o tamanho da fonte */
-  font-weight: 600;      /* Deixa o texto mais encorpado (semi-negrito) */
-  text-decoration: none; /* Remove o sublinhado padrão dos links */
-  transition: 0.3s;      /* Suaviza a mudança de cor */
-  padding: 8px;
-  border: 2px solid #FF6600;
-  border-color: #FF6600;
-  border-radius: 10px;
-  margin: 1px;
-}
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 768px) {
+  .topo {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
 
+  .menu {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
 
-a:hover {
-  color: #ff6c00;        /* Fica Laranja quando passa o mouse por cima */
+  .btn-limpar {
+    width: 100%;
+  }
 }
